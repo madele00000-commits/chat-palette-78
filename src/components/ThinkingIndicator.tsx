@@ -99,9 +99,27 @@ const ThinkingIndicator: React.FC<ThinkingIndicatorProps> = ({ label }) => {
         />
       </div>
 
-      <span className="text-sm font-sans text-accent font-medium">
+      {/* Wavy blue gradient text */}
+      <motion.span
+        className="text-sm font-medium relative overflow-hidden"
+        style={{
+          background: 'linear-gradient(90deg, #60cfff, #4070ff, #8050ee, #60cfff)',
+          backgroundSize: '200% 100%',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text',
+        }}
+        animate={{
+          backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
+        }}
+        transition={{
+          duration: 3,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      >
         {label}...
-      </span>
+      </motion.span>
     </div>
   );
 };
